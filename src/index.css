@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/*
+ * Dynamic theme tokens mapped onto CSS variables.
+ * Tailwind v4 references these vars for bg-*, text-*, border-*, ring-*, from-*, to-* utilities,
+ * allowing every page, card, sidebar, and modal to smoothly shift themes.
+ */
+@theme {
+  --color-zinc-950: var(--nx-bg);
+  --color-zinc-900: var(--nx-card);
+  --color-zinc-800: var(--nx-border);
+  --color-zinc-700: var(--nx-border-strong);
+
+  --color-emerald-300: var(--nx-accent-soft);
+  --color-emerald-400: var(--nx-accent);
+  --color-emerald-500: var(--nx-accent-strong);
+  --color-cyan-400: var(--nx-accent-2);
+  --color-cyan-500: var(--nx-accent-2);
+}
+
+:root,
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --nx-bg: #09090b;
+  --nx-card: #18181b;
+  --nx-border: #27272a;
+  --nx-border-strong: #3f3f46;
+  --nx-text: #f4f4f5;
+  --nx-accent-soft: #6ee7b7;
+  --nx-accent: #34d399;
+  --nx-accent-strong: #10b981;
+  --nx-accent-2: #06b6d4;
+}
+
+[data-theme="obsidian"] {
+  color-scheme: dark;
+  --nx-bg: #000000;
+  --nx-card: #0d0d0d;
+  --nx-border: #1f1f1f;
+  --nx-border-strong: #333333;
+  --nx-text: #f4f4f5;
+  --nx-accent-soft: #6ee7b7;
+  --nx-accent: #10b981;
+  --nx-accent-strong: #10b981;
+  --nx-accent-2: #34d399;
+}
+
+[data-theme="nordic"] {
+  color-scheme: dark;
+  --nx-bg: #0f172a;
+  --nx-card: #1e293b;
+  --nx-border: #334155;
+  --nx-border-strong: #475569;
+  --nx-text: #f1f5f9;
+  --nx-accent-soft: #7dd3fc;
+  --nx-accent: #38bdf8;
+  --nx-accent-strong: #38bdf8;
+  --nx-accent-2: #0ea5e9;
+}
+
+[data-theme="amethyst"] {
+  color-scheme: dark;
+  --nx-bg: #120e1c;
+  --nx-card: #1b1529;
+  --nx-border: #2d2342;
+  --nx-border-strong: #443563;
+  --nx-text: #f5f3ff;
+  --nx-accent-soft: #d8b4fe;
+  --nx-accent: #a855f7;
+  --nx-accent-strong: #a855f7;
+  --nx-accent-2: #c084fc;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--nx-bg);
+    color: var(--nx-text);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* Smooth theme transitions across surfaces, text, and borders */
+  body,
+  aside,
+  header,
+  nav,
+  main,
+  section,
+  div,
+  button,
+  input,
+  select {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--nx-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--nx-border-strong);
+  }
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
